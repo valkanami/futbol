@@ -162,6 +162,24 @@ const DEFAULT_TEAMS = [
     secondaryColor: '#ffffff',
     status: 'Pretemporada',
     captains: 'Carlos Moreno, Oussama Idrissi, Salomón Rondón'
+  },
+  {
+    id: 'ver-10',
+    name: 'CD Veracruz',
+    shortName: 'VER',
+    league: 'Liga MX',
+    country: 'México',
+    coach: 'Carlos Reinoso',
+    stadium: 'Estadio Luis "Pirata" Fuente',
+    founded: 1943,
+    playersCount: 25,
+    wins: 8,
+    draws: 4,
+    losses: 6,
+    primaryColor: '#e30613',
+    secondaryColor: '#002b5c',
+    status: 'Inactivo',
+    captains: 'Luis "Pirata" Fuente, Jorge Comas, Julio Furch'
   }
 ];
 
@@ -692,13 +710,13 @@ function bindEvents() {
 
   els.btnResetDemo.addEventListener('click', () => {
     openConfirmModal(
-      'Restaurar 9 equipos de ejemplo',
-      'Se reemplazarán los cambios actuales por los 9 equipos iniciales de demostración.',
+      'Restaurar 10 equipos de ejemplo',
+      'Se reemplazarán los cambios actuales por los 10 equipos iniciales de demostración.',
       () => {
         state.teams = cloneDefaultTeams();
         saveTeams(state.teams);
         render();
-        showToast('Se restauraron los 9 equipos de ejemplo.');
+        showToast('Se restauraron los 10 equipos de ejemplo.');
       }
     );
   });

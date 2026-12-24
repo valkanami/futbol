@@ -1,15 +1,15 @@
 # FutbolAdmin — Gestor de Equipos de Fútbol
 
-Aplicación web ligera desarrollada con **HTML, CSS y JavaScript puro** para administrar clubes de fútbol, con persistencia en `localStorage` y **9 equipos de ejemplo** precargados.
+Aplicación web ligera desarrollada con **HTML, CSS y JavaScript puro** para administrar clubes de fútbol, con persistencia en `localStorage` y **10 equipos de ejemplo** precargados.
 
 ## Características
 
-- **9 equipos de ejemplo precargados**: Real Madrid CF, FC Barcelona, Manchester City, Liverpool FC, FC Bayern Múnich, Paris Saint-Germain, Cruz Azul, CA Boca Juniors y CF Pachuca.
+- **10 equipos de ejemplo precargados**: Real Madrid CF, FC Barcelona, Manchester City, Liverpool FC, FC Bayern Múnich, Paris Saint-Germain, Cruz Azul, CA Boca Juniors, CF Pachuca y CD Veracruz.
 - **CRUD completo**: crear, editar y eliminar equipos desde modales con validación.
 - **Búsqueda y filtros**: búsqueda instantánea por nombre, siglas, estadio, país, DT o figuras; filtros por liga y estado; ordenamiento por puntos, nombre, fundación o tamaño de plantilla.
 - **Doble vista**: alterna entre tarjetas y tabla resumen.
 - **Escudos dinámicos**: generación visual del escudo usando los colores primario y secundario de cada club.
-- **Persistencia local**: los cambios se guardan en `localStorage` e incluye botón para restaurar los 9 equipos iniciales.
+- **Persistencia local**: los cambios se guardan en `localStorage` e incluye botón para restaurar los 10 equipos iniciales.
 
 ## Estructura del proyecto
 
