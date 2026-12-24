@@ -413,6 +413,7 @@ body {
 .meta-item {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .meta-item span {

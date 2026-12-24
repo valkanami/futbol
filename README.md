@@ -4,7 +4,7 @@ Aplicación web ligera desarrollada con **HTML, CSS y JavaScript puro** para adm
 
 ## Características
 
-- **8 equipos de ejemplo precargados**: Real Madrid CF, FC Barcelona, Manchester City, Liverpool FC, FC Bayern Múnich, Paris Saint-Germain, Club América y CA Boca Juniors.
+- **8 equipos de ejemplo precargados**: Real Madrid CF, FC Barcelona, Manchester City, Liverpool FC, FC Bayern Múnich, Paris Saint-Germain, Cruz Azul y CA Boca Juniors.
 - **CRUD completo**: crear, editar y eliminar equipos desde modales con validación.
 - **Búsqueda y filtros**: búsqueda instantánea por nombre, siglas, estadio, país, DT o figuras; filtros por liga y estado; ordenamiento por puntos, nombre, fundación o tamaño de plantilla.
 - **Doble vista**: alterna entre tarjetas y tabla resumen.

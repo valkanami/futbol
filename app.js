@@ -110,22 +110,22 @@ const DEFAULT_TEAMS = [
     captains: 'Marquinhos, Achraf Hakimi, Ousmane Dembélé'
   },
   {
-    id: 'ame-07',
-    name: 'Club América',
-    shortName: 'AME',
+    id: 'caz-07',
+    name: 'Cruz Azul',
+    shortName: 'CAZ',
     league: 'Liga MX',
     country: 'México',
-    coach: 'André Jardine',
-    stadium: 'Estadio Azteca',
-    founded: 1916,
+    coach: 'Martín Anselmi',
+    stadium: 'Estadio Ciudad de los Deportes',
+    founded: 1927,
     playersCount: 26,
     wins: 12,
     draws: 5,
     losses: 3,
-    primaryColor: '#facc15',
-    secondaryColor: '#1e3a8a',
+    primaryColor: '#00519e',
+    secondaryColor: '#e30613',
     status: 'Pretemporada',
-    captains: 'Henry Martín, Álvaro Fidalgo, Luis Malagón'
+    captains: 'Ignacio Rivero, Carlos Rodríguez, Kevin Mier'
   },
   {
     id: 'boc-08',
