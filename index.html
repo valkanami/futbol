@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor de Equipos de Fútbol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="12 7 16.5 10.2 14.8 15.5 9.2 15.5 7.5 10.2"></polygon>
+            <line x1="12" y1="2" x2="12" y2="7"></line>
+            <line x1="21.5" y1="9" x2="16.5" y2="10.2"></line>
+            <line x1="17.9" y1="20" x2="14.8" y2="15.5"></line>
+            <line x1="6.1" y1="20" x2="9.2" y2="15.5"></line>
+            <line x1="2.5" y1="9" x2="7.5" y2="10.2"></line>
+          </svg>
+        </div>
+        <div>
+          <h1>FutbolAdmin</h1>
+          <p class="subtitle">Panel de administración de clubes y plantillas</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btnResetDemo" class="btn btn-secondary" title="Restaurar los 8 equipos iniciales">
+          Restaurar ejemplos
+        </button>
+        <button type="button" id="btnNewTeam" class="btn btn-primary">
+          + Nuevo equipo
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- KPI Summary -->
+      <section class="stats-grid" aria-label="Resumen general">
+        <article class="stat-card">
+          <span class="stat-label">Equipos registrados</span>
+          <strong class="stat-value" id="statTotalTeams">0</strong>
+          <span class="stat-meta" id="statActiveMeta">0 activos</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Jugadores en plantilla</span>
+          <strong class="stat-value" id="statTotalPlayers">0</strong>
+          <span class="stat-meta">Suma total de clubes</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Ligas representadas</span>
+          <strong class="stat-value" id="statTotalLeagues">0</strong>
+          <span class="stat-meta">Competiciones activas</span>
+        </article>
+        <article class="stat-card stat-card--highlight">
+          <span class="stat-label">Líder por puntos</span>
+          <strong class="stat-value" id="statLeaderName">—</strong>
+          <span class="stat-meta" id="statLeaderPoints">0 pts</span>
+        </article>
+      </section>
+
+      <!-- Filters & Controls -->
+      <section class="toolbar" aria-label="Filtros y búsqueda">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar por equipo, siglas, estadio, país o DT..."
+            aria-label="Buscar equipos"
+          />
+        </div>
+
+        <div class="filters-group">
+          <select id="leagueFilter" aria-label="Filtrar por liga">
+            <option value="all">Todas las ligas</option>
+          </select>
+
+          <select id="statusFilter" aria-label="Filtrar por estado">
+            <option value="all">Todos los estados</option>
+            <option value="Activo">Activo</option>
+            <option value="Pretemporada">Pretemporada</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+
+          <select id="sortSelect" aria-label="Ordenar equipos">
+            <option value="points-desc">Mayor puntaje</option>
+            <option value="name-asc">Nombre (A–Z)</option>
+            <option value="founded-asc">Más antiguos</option>
+            <option value="players-desc">Más jugadores</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="Cambiar vista">
+            <button type="button" id="btnViewGrid" class="view-btn active" title="Vista en tarjetas" aria-pressed="true">
+              Tarjetas
+            </button>
+            <button type="button" id="btnViewTable" class="view-btn" title="Vista en tabla" aria-pressed="false">
+              Tabla
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Teams Container -->
+      <section aria-label="Listado de equipos">
+        <div id="teamsGrid" class="teams-grid"></div>
+
+        <div id="teamsTableWrap" class="table-wrap hidden">
+          <table class="teams-table">
+            <thead>
+              <tr>
+                <th>Equipo</th>
+                <th>Liga / País</th>
+                <th>Director Técnico</th>
+                <th>Estadio</th>
+                <th>PJ (G-E-P)</th>
+                <th>Pts</th>
+                <th>Plantilla</th>
+                <th>Estado</th>
+                <th class="text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="teamsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <h3>No se encontraron equipos</h3>
+          <p>Prueba ajustando los filtros de búsqueda o registra un nuevo club.</p>
+          <button type="button" id="btnEmptyCreate" class="btn btn-primary">+ Agregar equipo</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create / Edit Team Modal -->
+  <div id="teamModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Nuevo equipo</h2>
+        <button type="button" id="btnCloseModal" class="icon-btn" aria-label="Cerrar ventana">&times;</button>
+      </div>
+
+      <form id="teamForm" class="modal-form" novalidate>
+        <input type="hidden" id="teamId" />
+
+        <div class="form-grid">
+          <div class="form-field form-field--span2">
+            <label for="teamName">Nombre del equipo *</label>
+            <input type="text" id="teamName" required maxlength="60" placeholder="Ej. Club Atlético River Plate" />
+          </div>
+
+          <div class="form-field">
+            <label for="teamShortName">Siglas (2-4 letras) *</label>
+            <input type="text" id="teamShortName" required minlength="2" maxlength="4" placeholder="RIV" />
+          </div>
+
+          <div class="form-field">
+            <label for="teamStatus">Estado *</label>
+            <select id="teamStatus" required>
+              <option value="Activo">Activo</option>
+              <option value="Pretemporada">Pretemporada</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="teamLeague">Liga / Competición *</label>
+            <input type="text" id="teamLeague" required maxlength="50" placeholder="Ej. Liga Profesional" />
+          </div>
+
+          <div class="form-field">
+            <label for="teamCountry">País *</label>
+            <input type="text" id="teamCountry" required maxlength="40" placeholder="Ej. Argentina" />
+          </div>
+
+          <div class="form-field">
+            <label for="teamCoach">Director Técnico *</label>
+            <input type="text" id="teamCoach" required maxlength="50" placeholder="Ej. Marcelo Gallardo" />
+          </div>
+
+          <div class="form-field">
+            <label for="teamStadium">Estadio *</label>
+            <input type="text" id="teamStadium" required maxlength="60" placeholder="Ej. Mâs Monumental" />
+          </div>
+
+          <div class="form-field">
+            <label for="teamFounded">Año de fundación *</label>
+            <input type="number" id="teamFounded" required min="1850" max="2026" placeholder="1901" />
+          </div>
+
+          <div class="form-field">
+            <label for="teamPlayers">Jugadores en plantilla *</label>
+            <input type="number" id="teamPlayers" required min="11" max="50" value="25" />
+          </div>
+
+          <div class="form-field">
+            <label for="teamWins">Ganados (G)</label>
+            <input type="number" id="teamWins" min="0" max="100" value="0" />
+          </div>
+
+          <div class="form-field">
+            <label for="teamDraws">Empatados (E)</label>
+            <input type="number" id="teamDraws" min="0" max="100" value="0" />
+          </div>
+
+          <div class="form-field">
+            <label for="teamLosses">Perdidos (P)</label>
+            <input type="number" id="teamLosses" min="0" max="100" value="0" />
+          </div>
+
+          <div class="form-field">
+            <label>Colores del escudo</label>
+            <div class="color-pair">
+              <label class="color-chip">
+                <input type="color" id="teamPrimaryColor" value="#0f766e" />
+                <span>Primario</span>
+              </label>
+              <label class="color-chip">
+                <input type="color" id="teamSecondaryColor" value="#ffffff" />
+                <span>Secundario</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-field form-field--span2">
+            <label for="teamCaptains">Figuras destacadas (separadas por coma)</label>
+            <input type="text" id="teamCaptains" maxlength="120" placeholder="Ej. Franco Armani, Miguel Borja, Claudio Echeverri" />
+          </div>
+        </div>
+
+        <p id="formError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-footer">
+          <button type="button" id="btnCancelModal" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar equipo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal modal--sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle">Confirmar acción</h2>
+        <button type="button" id="btnCloseConfirm" class="icon-btn" aria-label="Cerrar">&times;</button>
+      </div>
+      <p id="confirmMessage" class="confirm-message"></p>
+      <div class="modal-footer">
+        <button type="button" id="btnCancelConfirm" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="btnAcceptConfirm" class="btn btn-danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
