@@ -144,6 +144,24 @@ const DEFAULT_TEAMS = [
     secondaryColor: '#f3b229',
     status: 'Pretemporada',
     captains: 'Edinson Cavani, Marcos Rojo, Kevin Zenón'
+  },
+  {
+    id: 'pac-09',
+    name: 'CF Pachuca',
+    shortName: 'PAC',
+    league: 'Liga MX',
+    country: 'México',
+    coach: 'Benjamín Mora',
+    stadium: 'Estadio Hidalgo',
+    founded: 1892,
+    playersCount: 26,
+    wins: 6,
+    draws: 4,
+    losses: 6,
+    primaryColor: '#003da5',
+    secondaryColor: '#ffffff',
+    status: 'Pretemporada',
+    captains: 'Carlos Moreno, Oussama Idrissi, Salomón Rondón'
   }
 ];
 
@@ -674,13 +692,13 @@ function bindEvents() {
 
   els.btnResetDemo.addEventListener('click', () => {
     openConfirmModal(
-      'Restaurar 8 equipos de ejemplo',
-      'Se reemplazarán los cambios actuales por los 8 equipos iniciales de demostración.',
+      'Restaurar 9 equipos de ejemplo',
+      'Se reemplazarán los cambios actuales por los 9 equipos iniciales de demostración.',
       () => {
         state.teams = cloneDefaultTeams();
         saveTeams(state.teams);
         render();
-        showToast('Se restauraron los 8 equipos de ejemplo.');
+        showToast('Se restauraron los 9 equipos de ejemplo.');
       }
     );
   });
